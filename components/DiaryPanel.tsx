@@ -24,11 +24,15 @@ export default function DiaryPanel({selectedKey, dayEntries, onClear}: DiaryPane
             </div>
 
             <div className={styles.pages}>
-                {dayEntries.map((entry, i) => (
-                    <article key={i} className={styles.page}>
-                        <p className={styles.pageContent}>{entry.content.length > 0 ? entry.content : "(No content)"}</p>
-                    </article>
-                ))}
+                <article className={styles.page}>
+                    <ul className={styles.entries}>
+                        {dayEntries.map((entry, i) => (
+                            <li key={i} className={styles.pageContent}>
+                                {entry.content.length > 0 ? entry.content : "(No content)"}
+                            </li>
+                        ))}
+                    </ul>
+                </article>
             </div>
         </section>
     );

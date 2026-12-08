@@ -33,7 +33,6 @@ export default function ErrorDialog({title, message, lineErrors, onClose}: Error
     return (
         <div className={styles.backdrop} onMouseDown={(e) => {if (e.target === e.currentTarget) onClose();}}>
             <div className={styles.dialog} role="alertdialog" aria-modal="true" aria-labelledby="error-dialog-title">
-                <p className={styles.eyebrow}>Oops...</p>
                 <h2 id="error-dialog-title" className={styles.title}>{title}</h2>
                 <p className={styles.message}>{message}</p>
 
@@ -50,7 +49,7 @@ export default function ErrorDialog({title, message, lineErrors, onClose}: Error
                 )}
 
                 <div className={styles.formatHint}>
-                    <span>The expected format of the diary should be like this, with one entry per line:</span>
+                    <span>The expected format of the diary should be like the following, with one entry per line:</span>
                     <code>2-10-2025: activities of the day</code>
                 </div>
 
